@@ -853,14 +853,8 @@ html:not(.js) .step-line::after {
 }
 
 .pm-side .brand-mark {
-  width: 28px;
+  width: 34px;
   height: 28px;
-  border-radius: 8px;
-}
-
-.pm-side .brand-mark svg {
-  width: 74%;
-  height: auto;
 }
 
 .pm-side .nav-link {
