@@ -19,18 +19,16 @@ export default async function AdminTicketPage({ params }: { params: Promise<{ id
   const { id } = await params;
   if (!UUID_RE.test(id)) notFound();
 
-  const { data } = await db()
-    .from("tickets")
-    .select("*, clients(id, username, display_name), products(id, name)")
-    .eq("id", id)
-    .maybeSingle();
+  const [{ data }, { data: msgs }] = await Promise.all([
+    db().from("tickets").select("*, clients(id, username, display_name), products(id, name)").eq("id", id).maybeSingle(),
+    db().from("ticket_messages").select("*").eq("ticket_id", id).order("created_at", { ascending: true }),
+  ]);
   if (!data) notFound();
   const ticket = data as Ticket & {
     clients: { id: string; username: string; display_name: string | null } | null;
     products: { id: string; name: string } | null;
   };
 
-  const { data: msgs } = await db().from("ticket_messages").select("*").eq("ticket_id", id).order("created_at", { ascending: true });
   const messages = (msgs ?? []) as TicketMessage[];
   const clientName = ticket.clients?.display_name || ticket.clients?.username || "Klient";
 

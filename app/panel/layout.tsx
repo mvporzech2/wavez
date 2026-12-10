@@ -1,17 +1,16 @@
 import { Shell } from "@/components/shell";
-import { requireClient } from "@/lib/auth";
+import { requireClient, sessionClientId } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 export const metadata = { robots: { index: false, follow: false } };
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
-  const client = await requireClient();
-  const { count } = await db()
-    .from("tickets")
-    .select("id", { count: "exact", head: true })
-    .eq("client_id", client.id)
-    .eq("status", "answered");
+  const sid = (await sessionClientId()) ?? "00000000-0000-0000-0000-000000000000";
+  const [client, { count }] = await Promise.all([
+    requireClient(),
+    db().from("tickets").select("id", { count: "exact", head: true }).eq("client_id", sid).eq("status", "answered"),
+  ]);
   const name = client.display_name || client.username;
 
   return (

@@ -22,14 +22,13 @@ export default async function AdminClientPage({ params }: { params: Promise<{ id
   const { id } = await params;
   if (!UUID_RE.test(id)) notFound();
 
-  const { data } = await db().from("clients").select(CLIENT_COLUMNS).eq("id", id).maybeSingle();
-  if (!data) notFound();
-  const client = data as Client;
-
-  const [productsRes, ticketsRes] = await Promise.all([
+  const [{ data }, productsRes, ticketsRes] = await Promise.all([
+    db().from("clients").select(CLIENT_COLUMNS).eq("id", id).maybeSingle(),
     db().from("products").select("*").eq("client_id", id).order("created_at", { ascending: false }),
     db().from("tickets").select("*").eq("client_id", id).order("updated_at", { ascending: false }),
   ]);
+  if (!data) notFound();
+  const client = data as Client;
   const products = (productsRes.data ?? []) as Product[];
   const tickets = (ticketsRes.data ?? []) as Ticket[];
 

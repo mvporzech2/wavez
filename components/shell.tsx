@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Brand } from "./brand";
 import { Avatar } from "./avatar";
+import { NavPending } from "./nav-pending";
 import { IconBox, IconChat, IconGrid, IconHome, IconLogout, IconMenu, IconUser, IconUsers } from "./icons";
 import { logoutAction } from "@/app/actions/auth";
 
@@ -47,6 +48,7 @@ export function Shell({
                 <Icon />
                 {item.label}
                 {item.count ? <span className="count">{item.count}</span> : null}
+                <NavPending />
               </Link>
             );
           })}

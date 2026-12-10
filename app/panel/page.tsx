@@ -2,7 +2,7 @@ import Link from "next/link";
 import { StatusBadge, Progress } from "@/components/badges";
 import { IconArrowRight } from "@/components/icons";
 import { SpotlightCard } from "@/components/spotlight";
-import { requireClient } from "@/lib/auth";
+import { requireClient, sessionClientId } from "@/lib/auth";
 import { db } from "@/lib/db";
 import { daysLeftLabel, money } from "@/lib/format";
 import type { Product } from "@/lib/types";
@@ -10,13 +10,12 @@ import type { Product } from "@/lib/types";
 export const metadata = { title: "Moje produkty" };
 
 export default async function PanelHome({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const client = await requireClient();
-  const sp = await searchParams;
-  const { data } = await db()
-    .from("products")
-    .select("*")
-    .eq("client_id", client.id)
-    .order("created_at", { ascending: false });
+  const sid = (await sessionClientId()) ?? "00000000-0000-0000-0000-000000000000";
+  const [client, sp, { data }] = await Promise.all([
+    requireClient(),
+    searchParams,
+    db().from("products").select("*").eq("client_id", sid).order("created_at", { ascending: false }),
+  ]);
   const products = (data ?? []) as Product[];
 
   const active = products.filter((p) => !["delivered", "cancelled"].includes(p.status)).length;

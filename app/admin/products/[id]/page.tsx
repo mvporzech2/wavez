@@ -25,11 +25,8 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
   const { id } = await params;
   if (!UUID_RE.test(id)) notFound();
 
-  const { data } = await db().from("products").select("*").eq("id", id).maybeSingle();
-  if (!data) notFound();
-  const product = data as Product;
-
-  const [clientsRes, notesRes, updatesRes, inviteRes] = await Promise.all([
+  const [productRes, clientsRes, notesRes, updatesRes, inviteRes] = await Promise.all([
+    db().from("products").select("*").eq("id", id).maybeSingle(),
     db().from("clients").select("id, username, display_name").order("username"),
     db().from("product_notes").select("*").eq("product_id", id).order("created_at", { ascending: true }),
     db().from("product_updates").select("*").eq("product_id", id).order("created_at", { ascending: false }),
@@ -44,6 +41,8 @@ export default async function AdminProductPage({ params }: { params: Promise<{ i
       .limit(1)
       .maybeSingle(),
   ]);
+  if (!productRes.data) notFound();
+  const product = productRes.data as Product;
   const clients = (clientsRes.data ?? []) as ClientOption[];
   const notes = (notesRes.data ?? []) as Note[];
   const updates = (updatesRes.data ?? []) as ProductUpdate[];

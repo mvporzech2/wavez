@@ -35,6 +35,12 @@ function isAdminKey(key: string) {
   return false;
 }
 
+/** ID klienta z podpisanego ciasteczka (bez zapytania do bazy) — do równoległych zapytań. */
+export const sessionClientId = cache(async () => {
+  const session = await readSession();
+  return session?.role === "client" ? session.sub : null;
+});
+
 export const getAdmin = cache(async () => {
   const session = await readSession();
   if (!session || session.role !== "admin") return null;
