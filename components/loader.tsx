@@ -1,12 +1,12 @@
+import { Logo } from "./logo";
+
 /** Animowany znak WaveZ — używany w ekranie startowym i przy przejściach między stronami. */
 export function WaveLoader({ label = "Ładowanie", size = "md" }: { label?: string; size?: "md" | "lg" }) {
   return (
     <div className={`wz-loader wz-loader-${size}`} role="status" aria-live="polite">
       <span className="wz-loader-mark">
-        <svg viewBox="0 0 48 24" fill="none" aria-hidden>
-          <path className="wz-wave-bg" d="M2 12c5 0 5-8 10-8s5 8 10 8 5-8 10-8 5 8 10 8 5-8 10-8" />
-          <path className="wz-wave" d="M2 12c5 0 5-8 10-8s5 8 10 8 5-8 10-8 5 8 10 8 5-8 10-8" />
-        </svg>
+        <Logo className="wz-logo-bg" />
+        <Logo className="wz-logo" />
       </span>
       <span className="wz-loader-label">
         {label}

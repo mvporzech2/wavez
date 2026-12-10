@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import { Logo } from "@/components/logo";
 
 const BOOT = `(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('wz-intro'))d.classList.add('wz-seen')}catch(e){}})();`;
 const HIDE = `(function(){var d=document.documentElement,t0=Date.now(),min=d.classList.contains('wz-seen')?0:1300,ok=false;function done(){if(ok)return;ok=true;setTimeout(function(){d.classList.add('wz-loaded');try{sessionStorage.setItem('wz-intro','1')}catch(e){}},Math.max(0,min-(Date.now()-t0)))}if(document.readyState==='complete')done();else window.addEventListener('load',done);setTimeout(done,4000)})();`;
@@ -37,9 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <div className="preloader" aria-hidden>
           <div className="preloader-inner">
             <span className="brand-mark preloader-mark">
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-                <path d="M2 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 5 4" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" />
-              </svg>
+              <Logo className="preloader-logo" />
             </span>
             <span className="preloader-word">
               <span className="silver">WaveZ</span>

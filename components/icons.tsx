@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import { Logo } from "./logo";
 
 type P = SVGProps<SVGSVGElement>;
 
@@ -12,11 +13,7 @@ const base = {
   "aria-hidden": true,
 };
 
-export const IconWave = (p: P) => (
-  <svg {...base} strokeWidth={2.2} {...p}>
-    <path d="M2 14c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-4 5-4 2.5 4 5 4" stroke="#fff" />
-  </svg>
-);
+export const IconWave = (p: P) => <Logo {...p} />;
 
 export const IconBox = (p: P) => (
   <svg {...base} {...p}>
