@@ -133,44 +133,50 @@ html {
   box-shadow: 0 20px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
-/* Logo w headerze — ta sama animacja co na ekranie startowym.
-   Startuje dopiero, gdy ekran startowy zniknie (klasa .wz-loaded na <html>). */
+/* Logo w headerze — ta sama animacja co na ekranie startowym (fala odsłania się od lewej).
+   Używa maski zamiast clip-path: Chrome potrafi „zamrozić” animowany clip-path w połowie.
+   Stan spoczynkowy to zawsze pełne logo, więc przerwana animacja nie zostawia uciętego znaku. */
 
-.site-header .brand-mark {
-  animation: none;
+.site-header .brand-mark svg {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
 }
 
-.js .site-header .brand-mark svg {
-  clip-path: inset(0 100% 0 0);
+.js:not(.wz-loaded) .site-header .brand-mark svg {
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
 }
 
-.js .site-header .brand > span:last-child {
+.js:not(.wz-loaded) .site-header .brand > span:last-child {
   opacity: 0;
 }
 
 .wz-loaded .site-header .brand-mark {
-  animation: preloader-pop 0.5s var(--ease) both;
+  animation: preloader-pop 0.5s var(--ease) backwards;
 }
 
 .wz-loaded .site-header .brand-mark svg {
-  animation: logo-wipe 0.75s var(--ease) 0.15s forwards;
+  animation: logo-mask-in 0.8s var(--ease) 0.15s backwards;
 }
 
 .wz-loaded .site-header .brand > span:last-child {
-  animation: rise 0.55s var(--ease) 0.1s both;
+  animation: rise 0.55s var(--ease) 0.1s backwards;
 }
 
-/* Najechanie na logo odtwarza animację fali. */
-.wz-loaded .site-header .brand:hover .brand-mark svg {
-  animation: logo-replay 0.75s var(--ease) both;
-}
-
-@keyframes logo-replay {
+@keyframes logo-mask-in {
   from {
-    clip-path: inset(0 100% 0 0);
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
   }
   to {
-    clip-path: inset(0 0 0 0);
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
   }
 }
 
