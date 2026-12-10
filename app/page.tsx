@@ -111,13 +111,16 @@ export default async function HomePage() {
 
         {/* TECHNOLOGIE */}
         <div className="marquee" aria-label="Technologie, z którymi pracujemy">
+          {/* Lista powtórzona 3× w każdej połowie, żeby pasek był ciągły nawet na bardzo szerokich ekranach. */}
           <div className="marquee-track">
-            {[...stack, ...stack].map((t, n) => (
-              <span key={`${t}-${n}`} className="marquee-item" aria-hidden={n >= stack.length}>
-                <span className="marquee-dot" />
-                {t}
-              </span>
-            ))}
+            {Array.from({ length: 6 }, () => stack)
+              .flat()
+              .map((t, n) => (
+                <span key={`${t}-${n}`} className="marquee-item" aria-hidden={n >= stack.length}>
+                  <span className="marquee-dot" />
+                  {t}
+                </span>
+              ))}
           </div>
         </div>
 
