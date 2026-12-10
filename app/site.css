@@ -133,6 +133,47 @@ html {
   box-shadow: 0 20px 60px -30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
+/* Logo w headerze — ta sama animacja co na ekranie startowym.
+   Startuje dopiero, gdy ekran startowy zniknie (klasa .wz-loaded na <html>). */
+
+.site-header .brand-mark {
+  animation: none;
+}
+
+.js .site-header .brand-mark svg {
+  clip-path: inset(0 100% 0 0);
+}
+
+.js .site-header .brand > span:last-child {
+  opacity: 0;
+}
+
+.wz-loaded .site-header .brand-mark {
+  animation: preloader-pop 0.5s var(--ease) both;
+}
+
+.wz-loaded .site-header .brand-mark svg {
+  animation: logo-wipe 0.75s var(--ease) 0.15s forwards;
+}
+
+.wz-loaded .site-header .brand > span:last-child {
+  animation: rise 0.55s var(--ease) 0.1s both;
+}
+
+/* Najechanie na logo odtwarza animację fali. */
+.wz-loaded .site-header .brand:hover .brand-mark svg {
+  animation: logo-replay 0.75s var(--ease) both;
+}
+
+@keyframes logo-replay {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
 .site-nav {
   display: flex;
   align-items: center;
